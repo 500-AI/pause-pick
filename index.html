@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; style-src 'self'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pause Pick · Local audio editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <strong><i aria-hidden="true"></i>Pause Pick</strong>
+  <div class="actions">
+    <button id="demo">Load demo</button>
+    <button class="blue" id="open">Open audio <span>↗</span></button>
+    <input type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg" hidden id="file">
+  </div>
+</header>
+<div class="intro">
+  <h1>Keep the beat.<br><em>Trim the wait.</em></h1>
+  <div class="summary" aria-live="polite"><div><b id="before">10.0s</b> <span>→</span> <b id="after">7.2s</b></div><p id="saved"></p></div>
+</div>
+<p id="notice" role="status" hidden></p>
+<section class="panel" aria-label="Original waveform and preview">
+  <div class="row"><strong id="name">Keyboard demo</strong><small id="format"></small></div>
+  <div class="wave">
+    <canvas id="wave" aria-label="Waveform of the source recording. Highlighted gaps are listed below."></canvas>
+    <div id="pointer" hidden></div>
+  </div>
+  <div class="row axis"><small>0:00</small><small>Source timeline</small><small id="end"></small></div>
+  <div class="player">
+    <div class="listen">
+      <button id="original" aria-pressed="false">▶ Original</button>
+      <button id="edited" aria-pressed="false">▶ Edited</button>
+    </div>
+    <a download="trimmed.wav" id="save">Save WAV <span>↓</span></a>
+  </div>
+  <audio id="audio" preload="none"></audio>
+</section>
+<div class="controls">
+  <section>
+    <h2>Find quiet gaps</h2>
+    <div class="sliders">
+      <label for="level">Below <output id="db"></output></label>
+      <input id="level" type="range" min="-68" max="-22" step="1" value="-48">
+      <label for="min">At least <output id="seconds"></output></label>
+      <input id="min" type="range" min="0.3" max="3" step=".05" value=".45">
+      <label for="keep">Leave per gap <output id="pad"></output></label>
+      <input id="keep" type="range" min="0" max=".45" step=".05" value=".2">
+    </div>
+    <p>Changing the first two settings rescans the track and resets your picks.</p>
+  </section>
+  <section>
+    <div class="row"><h2>Choose what to trim</h2><button id="all">Keep all</button></div>
+    <div id="list"></div>
+    <p>Uncheck a gap to keep it in full. Preview the edit before saving.</p>
+  </section>
+</div>
+<footer><span>● &nbsp;Works offline</span> Drop an audio file anywhere. Nothing leaves this browser.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
